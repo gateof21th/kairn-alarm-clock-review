@@ -14,4 +14,4 @@ A single-line, five-star review of a very loud bedside alarm clock and its nine-
 python3 -P -s main.py
 ```
 
-Writes the review to `/output/entry.txt` (or `output/entry.txt` locally when `/output` is unavailable), reads it back to confirm the write landed intact, and asserts it is one line of 1–140 characters (114 characters), opening with exactly five stars and naming the 6:30 wake-up, the smoke-alarm shriek, and the nine-minute snooze.
+Writes the review to `/output/entry.txt` (or `output/entry.txt` locally when `/output` is unavailable), reads it back to confirm the write landed intact, and asserts it is one line of 1–140 characters (114 characters), opening with exactly five stars and naming the 6:30 wake-up, the smoke-alarm shriek, and the nine-minute snooze. On success it also prints a compact summary — 5 stars, 18 words, 114/140 characters with 26 to spare — so a quick run shows both the entry and its headroom under the limit.

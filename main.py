@@ -16,6 +16,13 @@ def validate(entry: str) -> None:
     assert "nine-minute" in entry and "smoke alarm" in entry.lower()
 
 
+def summarize(entry: str) -> str:
+    """Return a compact summary: stars, words, characters, headroom."""
+    stars = entry.count("★")
+    words = len(entry.split())
+    return f"{stars} stars, {words} words, {len(entry)}/140 chars ({140 - len(entry)} spare)"
+
+
 def output_path() -> str:
     if os.path.isdir("/output") and os.access("/output", os.W_OK):
         return "/output/entry.txt"
@@ -35,7 +42,7 @@ def main() -> None:
     assert written == ENTRY + "\n", repr(written)
     validate(written.rstrip("\n"))
     print(ENTRY)
-    print(f"({len(ENTRY)} characters)")
+    print(f"({summarize(ENTRY)})")
 
 
 if __name__ == "__main__":
